@@ -1,4 +1,6 @@
 # [Welcome](https://github.com/Beonwulf/Pebmyn/wiki)
 ## Prepare
 * [Apache](https://github.com/Beonwulf/Pebmyn/wiki/Install-Apache)
-* create user pebmyn
+* user pebmyn 
+> 1. create
+> 2. sudoers
