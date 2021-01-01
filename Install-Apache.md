@@ -38,3 +38,26 @@
     sudo nano /etc/apache2/sites-available/pebmyn.conf
 **insert**
 
+    Listen 2402
+    NameVirtualHost *:2402
+    <VirtualHost *:2402>
+            ServerAdmin webmaster@your.domain
+            ServerAlias your.domain
+            ServerName www.your.domain
+            ErrorLog /home/pebmyn/www/logs/error.log
+            CustomLog /home/pebmyn/www/logs/access.log combined
+
+            WSGIDaemonProcess pebmyn user=pebmyn group=www-data threads=5
+            WSGIProcessGroup pebmyn
+            WSGIScriptAlias / /home/pebmyn/www/py/main.wsgi
+            Alias /static/ /home/pebmyn/www/py/static
+
+            <Directory /home/pebmyn/www/py>
+                    Require all granted
+            </Directory>
+    </VirtualHost>
+**Enable VirtualHost**
+
+    sudo a2ensite pebmyn.conf
+
+
