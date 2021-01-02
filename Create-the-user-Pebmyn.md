@@ -1,5 +1,5 @@
 ## Make the pebmyn user
-    sudo useradd pebmyn
+    sudo adduser pebmyn
     sudo usermod -a -G www-data pebmyn
     sudo passwd -l pebmyn
 **add folders**
