@@ -9,10 +9,14 @@
     # User-Alias specification
     User_Alias  WEBMASTER1 = pebmyn
     User_Alias  APTITUDE = pebmyn
+    User_Alias  GAMEMASTER = pebmyn
+    User_Alias  VOICEMASTER = pebmyn
     # Comand-Alias specification
-    Cmnd_Alias  APACHE_RSS = systemctl reload apache2, systemctl start apache2, systemctl stop apache2
+    Cmnd_Alias  CMD_APACHE2 = /usr/sbin/apache2
+    Cmnd_Alias  CMD_APACHE_EN = /usr/sbin/a2enconf, /usr/sbin/a2enmod, /usr/sbin/a2ensite
+    Cmnd_Alias  CMD_APACHE_DIS = /usr/sbin/a2disconf, /usr/sbin/a2dismod, /usr/sbin/a2dissite
     Cmnd_Alias  CMD_APT = /usr/bin/apt-get
     # User privilege specification
     #pebmyn       ALL=(ALL:ALL) ALL
-    WEBMASTER1  ALL = (WEB) NOPASSWD: APACHE_RSS
-    APTITUDE    ALL = NOPASSWD: CMD_APT
+    WEBMASTER1  ALL = (WEB) NOPASSWD: CM_APACHE2, CMD_APACHE_EN, CMD_APACHE_DIS
+    #APTITUDE    ALL = NOPASSWD: CMD_APT
